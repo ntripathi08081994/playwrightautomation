@@ -1,0 +1,30 @@
+{
+  "name": "playwrightautomation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "regression": "npx playwright test --reporter=line,allure-playwright",
+    "webTests"  : "npx playwright test --grep @Web --reporter=line,allure-playwright",
+    "APITests"  : "npx playwright test --grep @API --reporter=line,allure-playwright",
+    "SafariNewConfig"  : "npx playwright test --config playwright.config1.js --project=safari --reporter=line,allure-playwright",
+    "GenerateAllureReport" : "npx allure generate ./allure-results --clean -o ./allure-report",
+    "OpenAllureReport" :"npx allure open ./allure-report",
+    "CleanAllureResults" :"rm -rf ./allure-results",
+    "CleanAllureReport" :"rm -rf ./allure-report"
+
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^25.5.0",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.16.0"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  }
+}

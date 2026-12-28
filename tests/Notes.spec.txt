@@ -1,0 +1,4 @@
+*Smarter playwright tests: 3 ways to skip repeated steps:
+1.Storage state: Save auth token/session to aJSON file,reuse across test runs
+2.Script Injection:Call Login API,inject token into the browser via addInitScript
+3.Custom fixtures:Encapsulate login+setup/teardown ina reusable test.extend fixtures
