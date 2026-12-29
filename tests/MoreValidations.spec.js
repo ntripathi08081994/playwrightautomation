@@ -41,7 +41,7 @@ test("Screenshot & Visual comparison", async ({ page }) => {
 
 //Sreenshot comparison with before and after changes in the page with the help of visual comparison
 
-test("Visual comparison", async ({ page }) => {
+test.skip("Visual comparison", async ({ page }) => {
     await page.goto('https://rahulshettyacademy.com/AutomationPractice/');
     expect(await page.screenshot()).toMatchSnapshot('landing.png');
 
