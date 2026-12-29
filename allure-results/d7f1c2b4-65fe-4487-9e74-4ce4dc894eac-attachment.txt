@@ -1,0 +1,14 @@
+{
+  token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWQwZWRiZGY4NmJhNTFhNjU0NjBlMDAiLCJ1c2VyRW1haWwiOiJudHJpcGF0aGkwODk0QGdtYWlsLmNvbSIsInVzZXJNb2JpbGUiOjk3MTY0NDUxODIsInVzZXJSb2xlIjoiY3VzdG9tZXIiLCJpYXQiOjE3OTg1Mjk5MTcsImV4cCI6MTgzMDA4NzUxN30.DjQhbNsTcRs8tN9vg7M9Un6NPjmYfvF_-6gCEizJBOU',
+  userId: '69d0edbdf86ba51a65460e00',
+  message: 'Login Successfully'
+}
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWQwZWRiZGY4NmJhNTFhNjU0NjBlMDAiLCJ1c2VyRW1haWwiOiJudHJpcGF0aGkwODk0QGdtYWlsLmNvbSIsInVzZXJNb2JpbGUiOjk3MTY0NDUxODIsInVzZXJSb2xlIjoiY3VzdG9tZXIiLCJpYXQiOjE3OTg1Mjk5MTcsImV4cCI6MTgzMDA4NzUxN30.DjQhbNsTcRs8tN9vg7M9Un6NPjmYfvF_-6gCEizJBOU
+{
+  orders: [ '6b33637de8731b3270ff760d' ],
+  productOrderId: [ '6960eac0c941646b7a8b3e68' ],
+  message: 'Order Placed Successfully'
+}
+ADIDAS ORIGINAL
+ntripathi0894@gmail.com
+Nilesh@08081994
