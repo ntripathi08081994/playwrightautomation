@@ -18,6 +18,10 @@ pipeline {
         )
     }
 
+    triggers {
+        cron('0 9 * * *')
+    }
+
     environment {
         PATH = "/usr/local/bin:${env.PATH}"
     }
