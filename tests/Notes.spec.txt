@@ -2,3 +2,6 @@
 1.Storage state: Save auth token/session to aJSON file,reuse across test runs
 2.Script Injection:Call Login API,inject token into the browser via addInitScript
 3.Custom fixtures:Encapsulate login+setup/teardown ina reusable test.extend fixtures
+4.this keyword is used for world constructor.
+5."npx cucumber-js tests/features/ErrorValidations.feature --exit"--->This command use to run cucumber feature file.
+6."npx cucumber-js --tags "Regression" --exit"--->This command used to run test cases with tags
