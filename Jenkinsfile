@@ -3,23 +3,23 @@ pipeline {
     agent any
 
     parameters {
-        choice(
-            name: 'Script',
-            choices: [
-                'regression',
-                'webTests',
-                'APITests',
-                'SafariNewConfig',
-                'GenerateAllureReport',
-                'CleanAllureResults',
-                'CleanAllureReport'
-                'cucumber:regression',
-                'cucumber:validations',
-                'cucumber:all'
-            ],
-            description: 'Select npm script to execute'
-        )
-    }
+    choice(
+        name: 'Script',
+        choices: [
+            'regression',
+            'webTests',
+            'APITests',
+            'SafariNewConfig',
+            'cucumber:regression',
+            'cucumber:validations',
+            'cucumber:all',
+            'GenerateAllureReport',
+            'CleanAllureResults',
+            'CleanAllureReport'
+        ],
+        description: 'Select npm script to execute'
+    )
+}
 
     triggers {
         cron('0 9 * * *')
