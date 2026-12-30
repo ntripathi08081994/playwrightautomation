@@ -11,7 +11,10 @@
     "GenerateAllureReport": "npx allure generate ./allure-results --clean -o ./allure-report",
     "OpenAllureReport": "npx allure open ./allure-report",
     "CleanAllureResults": "rm -rf ./allure-results",
-    "CleanAllureReport": "rm -rf ./allure-report"
+    "CleanAllureReport": "rm -rf ./allure-report",
+    "cucumber:regression": "cucumber-js --tags '@Regression'",
+    "cucumber:validations": "cucumber-js --tags '@Validations'",
+    "cucumber:all": "cucumber-js --tags '@Regression or @Validations'"
   },
   "keywords": [],
   "author": "",
