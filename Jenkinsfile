@@ -13,6 +13,9 @@ pipeline {
                 'GenerateAllureReport',
                 'CleanAllureResults',
                 'CleanAllureReport'
+                'cucumber:regression',
+                'cucumber:validations',
+                'cucumber:all'
             ],
             description: 'Select npm script to execute'
         )
