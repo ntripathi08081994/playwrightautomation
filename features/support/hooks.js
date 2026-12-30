@@ -9,9 +9,9 @@ const { AfterStep, BeforeStep, Status } = require('@cucumber/cucumber')
 Before(async function () {
     //   const browser = await playwright.chromium.launch();
     //    const browser = await playwright.chromium.launch({ headless: false });
-    const browser = await playwright.chromium.launch();
-    const context = await browser.newContext();
-    this.page = await context.newPage();
+    this.browser = await playwright.chromium.launch();
+    this.context = await this.browser.newContext();
+    this.page = await this.context.newPage();
     this.poManager = new POManager(this.page);
 });
 
