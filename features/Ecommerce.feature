@@ -11,7 +11,7 @@ Feature: Ecommerce validations
         Examples:
             | username                | password        | productName     |
             | ntripathi0894@gmail.com | Nilesh@08081994 | ZARA COAT 3     |
-            # | ntripathi0894@gmail.com | Nilesh@08081994 | ADIDAS ORIGINAL |
+#            | ntripathi0894@gmail.com | Nilesh@08081994 | ADIDAS ORIGINAL |
 
     @Validation
     Scenario Outline: Validation Ecommerce2
