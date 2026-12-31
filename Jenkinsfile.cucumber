@@ -16,6 +16,7 @@ pipeline {
 
     environment {
         PATH = "/usr/local/bin:${env.PATH}"
+        HEADLESS = 'true'
     }
 
     stages {
@@ -32,6 +33,15 @@ pipeline {
             }
         }
 
+        stage('Clean Previous Allure Results') {
+            steps {
+                sh '''
+                    rm -rf allure-results
+                    mkdir -p allure-results
+                '''
+            }
+        }
+
         stage('Execute Cucumber Tests') {
             steps {
                 echo "Executing: ${params.Script}"
@@ -42,7 +52,26 @@ pipeline {
 
     post {
         always {
-            echo 'Cucumber execution completed.'
+            script {
+                echo 'Cucumber execution completed.'
+
+                def resultExists = sh(
+                    script: "find allure-results -name '*-result.json' -print -quit | grep -q .",
+                    returnStatus: true
+                ) == 0
+
+                if (resultExists) {
+                    allure(
+                        includeProperties: false,
+                        jdk: '',
+                        results: [[path: 'allure-results']]
+                    )
+
+                    echo 'Allure report published successfully.'
+                } else {
+                    echo 'No Allure result files found. Skipping Allure report.'
+                }
+            }
         }
     }
 }
