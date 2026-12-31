@@ -5,3 +5,4 @@
 4.this keyword is used for world constructor.
 5."npx cucumber-js tests/features/ErrorValidations.feature --exit"--->This command use to run cucumber feature file.
 6."npx cucumber-js --tags "Regression" --exit"--->This command used to run test cases with tags
+7."npx cucumber-js features/Ecommerce.feature --parallel 2  --exit --format html:cucumber-report.html"---> This command is used to run the cucumber test in parallel along with html report generator

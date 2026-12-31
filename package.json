@@ -12,9 +12,9 @@
     "OpenAllureReport": "npx allure open ./allure-report",
     "CleanAllureResults": "rm -rf ./allure-results",
     "CleanAllureReport": "rm -rf ./allure-report",
-    "cucumber:regression": "HEADLESS=false npx cucumber-js \"features/**/*.feature\" --require \"features/step_definitions/**/*.js\" --require \"features/support/**/*.js\" --tags '@Regression' --exit",
-    "cucumber:validations": "HEADLESS=true npx cucumber-js \"features/**/*.feature\" --require \"features/step_definitions/**/*.js\" --require \"features/support/**/*.js\" --tags '@Validation' --exit",
-    "cucumber:all": "HEADLESS=true npx cucumber-js \"features/**/*.feature\" --require \"features/step_definitions/**/*.js\" --require \"features/support/**/*.js\" --tags '@Regression or @Validation' --exit"
+    "cucumber:regression": "HEADLESS=false npx cucumber-js \"features/**/*.feature\" --require \"features/step_definitions/**/*.js\" --require \"features/support/**/*.js\" --tags '@Regression' --format html:cucumber-report.html --exit",
+    "cucumber:validations": "HEADLESS=true npx cucumber-js \"features/**/*.feature\" --require \"features/step_definitions/**/*.js\" --require \"features/support/**/*.js\" --tags '@Validation' --format html:cucumber-report.html --exit",
+    "cucumber:all": "HEADLESS=true npx cucumber-js \"features/**/*.feature\" --require \"features/step_definitions/**/*.js\" --require \"features/support/**/*.js\" --tags '@Regression or @Validation' --format html:cucumber-report.html --exit"
   },
   "keywords": [],
   "author": "",
