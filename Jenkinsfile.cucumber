@@ -1,0 +1,48 @@
+
+pipeline {
+    agent any
+
+    parameters {
+        choice(
+            name: 'Script',
+            choices: [
+                'cucumber:all',
+                'cucumber:regression',
+                'cucumber:validations'
+            ],
+            description: 'Select Cucumber Test Suite'
+        )
+    }
+
+    environment {
+        PATH = "/usr/local/bin:${env.PATH}"
+    }
+
+    stages {
+
+        stage('Checkout GitHub') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                sh 'npm ci'
+            }
+        }
+
+        stage('Execute Cucumber Tests') {
+            steps {
+                echo "Executing: ${params.Script}"
+                sh "npm run '${params.Script}'"
+            }
+        }
+    }
+
+    post {
+        always {
+            echo 'Cucumber execution completed.'
+        }
+    }
+}

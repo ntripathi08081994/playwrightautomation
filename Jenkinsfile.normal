@@ -1,0 +1,83 @@
+
+pipeline {
+    agent any
+
+    parameters {
+        choice(
+            name: 'Script',
+            choices: [
+                'regression',
+                'webTests',
+                'APITests',
+                'SafariNewConfig'
+            ],
+            description: 'Select Normal Playwright Test Suite'
+        )
+    }
+
+    triggers {
+        cron('0 9 * * *')
+    }
+
+    environment {
+        PATH = "/usr/local/bin:${env.PATH}"
+    }
+
+    stages {
+
+        stage('Checkout GitHub') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                sh 'npm ci'
+            }
+        }
+
+        stage('Clean Previous Results') {
+            steps {
+                sh '''
+                    rm -rf allure-results
+                    mkdir -p allure-results
+                '''
+            }
+        }
+
+        stage('Execute Normal Playwright Tests') {
+            steps {
+                echo "Executing: ${params.Script}"
+                sh "npm run '${params.Script}'"
+            }
+        }
+
+        stage('Generate Allure Report') {
+            steps {
+                sh 'npm run GenerateAllureReport'
+            }
+        }
+    }
+
+    post {
+        always {
+            script {
+                if (fileExists('allure-results')) {
+                    allure(
+                        includeProperties: false,
+                        jdk: '',
+                        results: [[path: 'allure-results']]
+                    )
+                }
+
+                if (fileExists('allure-report/index.html')) {
+                    archiveArtifacts(
+                        artifacts: 'allure-report/**',
+                        allowEmptyArchive: true
+                    )
+                }
+            }
+        }
+    }
+}
